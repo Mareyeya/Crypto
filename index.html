@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoAlert</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.png">
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 CryptoAlert</h1>
+        
+        <!-- Panel de Alertas -->
+        <div class="alert-panel">
+            <h2>Crear Nueva Alerta</h2>
+            <div class="alert-form">
+                <select id="cryptoSelect">
+                    <option value="bitcoin">Bitcoin (BTC)</option>
+                    <option value="ethereum">Ethereum (ETH)</option>
+                    <option value="cardano">Cardano (ADA)</option>
+                    <option value="solana">Solana (SOL)</option>
+                    <option value="ripple">Ripple (XRP)</option>
+                    <option value="dogecoin">Dogecoin (DOGE)</option>
+                </select>
+                <select id="conditionSelect">
+                    <option value="above">Por encima de</option>
+                    <option value="below">Por debajo de</option>
+                </select>
+                <input type="number" id="targetPrice" placeholder="Precio objetivo (USD)" step="0.01">
+                <button id="addAlertBtn">➕ Agregar Alerta</button>
+            </div>
+            
+            <h2>Tus Alertas Activas</h2>
+            <ul id="alertsList" class="alerts-list"></ul>
+        </div>
+        
+        <!-- Lista de Precios - Cuadritos más pequeños -->
+        <h2>Precios en Tiempo Real</h2>
+        <div id="criptoList" class="cripto-grid"></div>
+        
+        <button id="refreshBtn">🔄 Actualizar Precios</button>
+        <p class="disclaimer">Actualizado: <span id="updateTime"></span></p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
